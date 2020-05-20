@@ -7,4 +7,4 @@
 
 ### 요구사항 분석
 - [iOS 요구사항 상세 분석](https://github.com/codesquad-member-2020/airbnb-05/wiki/iOS-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%83%81%EC%84%B8%EB%B6%84%EC%84%9D)
-- [BE 데이터 명세]()
+- [BE 데이터 명세](https://github.com/codesquad-member-2020/airbnb-05/wiki/BE-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%85%EC%84%B8)
