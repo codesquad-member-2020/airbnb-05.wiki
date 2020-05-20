@@ -1,3 +1,6 @@
+<details>
+<summary> 5월 19일 </summary>
+
 # 5월 19일 스크럼
 
 ## Poogle 🥊
@@ -37,3 +40,11 @@
  - 레나와 같음
 ### 컨디션
  - 보통, 무난합니다.
+</details>
+
+<details>
+<summary> 5월 20일 </summary>
+
+# 5월 20일 스크럼
+
+</details>
