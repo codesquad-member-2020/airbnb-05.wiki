@@ -1,6 +1,5 @@
 # API 문서 - airbnb 5조
 
-
 ## API 요청 주소
 * 
 
@@ -9,17 +8,23 @@
 * 로그인 완료 후 도시 선택 화면
 * 도시 선택 후 해당 도시 (10) 간략정보 요청 (메인 화면)
 * 스크롤 내릴 때마다 (10) 데이터 더 요청
-* 하트 클릭 시 Patch 요청으로 해당 유저의 즐겨찾기 숙소 등록
+* 날짜. 인원 필터링 탭 완료 버튼 누를 때의 조건으로 필터링된 정보 제공
+* 가격 탭 클릭 시 필터링된 숙소 리스트의 평균 가격을 제공
+* 하트 클릭 시 Patch 요청으로 해당 유저의 즐겨찾기 숙소 등록/해제
 * 즐겨찾기 탭 클릭 시 해당 유저의 즐겨 찾기 숙소 목록 반환
-* 필터(날짜, 가격, )
-
+* 숙소 클릭 시 상세 정보 제공
+* 숙소 상세 화면에서 예약하기
+* 예약 탭에서 예약한 숙소 정보 확인
+* 예약 탭에서 예약 취소 요청하기
+* 지도 제공
 
 ## 변수명 설명
 |이름|설명|
 |--|--|
 |offset|시작하는 레코드 몇 번째인지
 |limit|몇 개의 레코드인지
-
+* path variable 제외 모든 변수 명은 단어 구분 시 '_' 추가
+* 변수명 오류 있으면 알려주세요!
 
 ## api 설명
 
@@ -27,15 +32,16 @@
 |--|--|--|--|--|
 |1|GET|/cities|도시 리스트 조회
 |2|GET|/cities/{cityId}/rooms?offset=100&limit=25|해당 도시 스크롤 마다 요청|ex.100번째 레코드부터 125번째 레코드까지
-|3|GET|/cities/{cityId}/rooms?checkin=2020-06-16&checkout=2020-06-18&guests=1&price_min=149468&price_max=214854|숙소 필터링|필터 조건: 날짜, 인원, 가격 /  request parameter는 선택적으로 요청
-|4|PATCH|/cities/{cityId}/rooms/{roomId}|즐겨찾기 등록/해제 요청|로그인 정보 필요
-|5|GET|/wishlists|즐겨찾기 목록|로그인 정보 필요
-|6|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
-|7|POST|/cities/{cityId}/rooms/{roomId}/reservation|예약하기, request body에 날짜와 인원 정보 담아서 요청 (날짜, 인원 필수)
-|8|GET|/cities/{cityId}/rooms/{roomId}/reservation| 예약 조회하기
-|9|DELETE|/cities/{cityId}/rooms/{roomId}/reservation |예약 취소하기
-|10|GET|/cities/{cityId}/rooms?checkin=2020-06-16&checkout=2020-06-18&guests=1&price_min=149468&price_max=214854/map | 구글 map api (실제 airbnb서비스: 날짜가 필터링 되어있을 경우 search_by_map=true라는 request parameter 받음)
-|11|GET| |지도 확대, 축소 시 
+|3|GET|/cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
+|4|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854|숙소 필터링|필터 조건: 날짜, 인원, 가격 /  request parameter는 선택적으로 요청
+|5|PATCH|/cities/{cityId}/rooms/{roomId}|즐겨찾기 등록/해제 요청|로그인 정보 필요
+|6|GET|/wishlists|즐겨찾기 목록|로그인 정보 필요
+|7|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
+|8|POST|/cities/{cityId}/rooms/{roomId}/reservation|예약하기, request body에 날짜와 인원 정보 담아서 요청 (날짜, 인원 필수)
+|9|GET|/cities/{cityId}/rooms/{roomId}/reservation| 예약 조회하기
+|10|DELETE|/cities/{cityId}/rooms/{roomId}/reservation |예약 취소하기
+|11|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854/map | 구글 map api (실제 airbnb서비스: 날짜가 필터링 되어있을 경우 search_by_map=true라는 request parameter 받음)
+|12|GET| |지도 확대, 축소 시 
 
 ---
 ## Json 형태
@@ -57,16 +63,30 @@ GET {url}/cities
         ]
 }
 ```
+---
+### 3. 가격 필터링 탭 화면
+GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=1 
+* 가격 필터링 탭 평균값
+* 날짜, 인원 수 선택적으로 요청
+```json
+{
+    "status_code": 200,
+    "data": {
+        "average_price": 
+    }
+}
+```
+
 
 ---
 
-### 2. 선택 도시 메인 화면, 3. 조건 필터링, 5. 즐겨찾기 목록
-* 2번, 3번, 5번 api 요청에 같은 형식의 response가 갈 것으로 예상
-* 5번 api의 경우 favorite 항목이 무조건 true
+### 2. 선택 도시 메인 화면, 4. 조건 필터링, 6. 즐겨찾기 목록
+* 2번, 4번, 6번 api 요청에 같은 형식의 response가 갈 것으로 예상
+* 6번 api의 경우 favorite 항목이 무조건 true
 * 로그인 한 유저의 정보가 필요(즐겨찾기 표시 여부)
 
 2. GET {url}/cities/{cityId}/rooms?offset=1&limit=10
-3. GET {url}/cities/{cityId}?checkin=2020-06-16&checkout=2020-06-18&guests=1&price_min=149468&price_max=214854
+3. GET {url}/cities/{cityId}?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854
 5. GET {url}/wishlists
 
 ```json
@@ -123,7 +143,7 @@ GET {url}/cities
 ```
 ---
 
-### 4. 즐겨찾기 등록 / 해제
+### 5. 즐겨찾기 등록 / 해제
 PATCH {url}/wish/cities/{cityId}/rooms/{roomId}
 ```json
 {
@@ -137,7 +157,7 @@ PATCH {url}/wish/cities/{cityId}/rooms/{roomId}
 }
 ```
 ---
-### 6. 방 상세 정보 페이지
+### 7. 방 상세 정보 페이지
 GET {url}/cities/{cityId}/rooms/{roomId}
 ```json
 {
@@ -165,7 +185,7 @@ GET {url}/cities/{cityId}/rooms/{roomId}
             "reviews": 138,
             "amenities": "{Internet,Wifi,"Air conditioning",Kitchen,"Free parking on premises",Breakfast,"Pets live on this property",Cat(s),"Indoor fireplace",Heating,Washer,Dryer,"Smoke detector","Carbon monoxide detector","First aid kit","Fire extinguisher",Essentials,Shampoo,Hangers,"Hair dryer",Iron,"translation missing: en.hosting_amenity_49","translation missing: en.hosting_amenity_50","Hot water","Bed linens","Extra pillows and blankets","Patio or balcony","Garden or backyard","Host greets you"}",
             "cleaning_fee": ,
-            "maximum_guests": 
+            "maximum_guests": 5,
             "favorite": false
         }
 }
@@ -173,7 +193,7 @@ GET {url}/cities/{cityId}/rooms/{roomId}
 ```
 
 ---
-### 7. 예약하기
+### 8. 예약하기
 POST {url}/cities/{cityId}/rooms/{roomId}/reservation
 * Request Body에 날짜(체크인, 체크아웃), 인원 수 정보를 필수로 요청을 보냄 
 
@@ -190,7 +210,7 @@ POST {url}/cities/{cityId}/rooms/{roomId}/reservation
 ```
 ---
 
-### 8. 예약 조회
+### 9. 예약 조회
 GET {url}/cities/{cityId}/rooms/{roomId}/reservation
 
 ```json
@@ -217,7 +237,7 @@ GET {url}/cities/{cityId}/rooms/{roomId}/reservation
 }
 ```
 ---
-### 9. 예약 취소
+### 10. 예약 취소
 DELETE 
 {url}/cities/{cityId}/rooms/{roomId}/reservation
 
@@ -233,4 +253,8 @@ DELETE
 ```
 ---
 
-### 10. 지도 최초 화면
+### 11. 지도 최초 화면
+
+---
+
+### 12. 지도 확대 축소 화면
