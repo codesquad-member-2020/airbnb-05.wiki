@@ -9,18 +9,17 @@ Austin, Texas, United States
 Boston, Massachusetts, United States
 Cambridge, Massachusetts, United States
 Chicago, Illinois, United States
-Hawaii, Hawaii, United States
-Jersey City, New Jersey, United States
-Los Angeles, California, United States
 New Orleans, Louisiana, United States
 New York City, New York, United States
 Oakland, California, United States
 Portland, Oregon, United States
-San Diego, California, United States
 San Francisco, California, United States
-Santa Clara County, California, United States
 Santa Cruz County, California, United States
 Seattle, Washington, United States
+
+12개 도시
+3435개 데이터 
+
 ```
 ---
 ## 사용할 데이터 필드 항목 선정
