@@ -53,11 +53,11 @@ GET {url}/cities
     "data": [
         {
             "city_id": 1,
-            "city_name": "Asheville, North Carolina, United States"
+            "city_name": "Asheville"
         },
         {
             "city_id": 2,
-            "city_name": "Austin, Texas, United States"
+            "city_name": "Austin"
         },
         ...생략
         ]
@@ -73,6 +73,7 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
     "status_code": 200,
     "data": {
         "average_price": 
+        
     }
 }
 ```
@@ -96,18 +97,18 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
         {
             "room_id": 1,
             "room_name": "French Chic Loft",
-            "thumbnail_image": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
+            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
             "is_super_host": true,
             "room_type": "Private room",
             "beds": 2,
             "scores": 4.33,
             "reviews": 138,
             "favorite": false
-		},
+        },
         {
             "room_id": 2,
             "room_name": "Charming Victorian home - twin beds + breakfast",
-            "thumbnail_image": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
+            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
             "is_super_host": true,
             "room_type": "Private room",
             "beds": 2,
@@ -118,7 +119,7 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
         {
             "room_id": 3,
             "room_name": "French Chic Loft",
-            "thumbnail_image": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
+            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
             "is_super_host": true,
             "room_type": "Private room",
             "beds": 2,
@@ -130,7 +131,7 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
         {
             "room_id": 10,
             "room_name": "Charming Victorian home - twin beds + breakfast",
-            "thumbnail_image": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
+            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
             "is_super_host": true,
             "room_type": "Private room",
             "beds": 2,
@@ -151,7 +152,6 @@ PATCH {url}/wish/cities/{cityId}/rooms/{roomId}
     "data": 
     {
         "room_id": 1,
-        "room_name": "French Chic Loft",
         "favorite": true
     }
 }
@@ -167,7 +167,7 @@ GET {url}/cities/{cityId}/rooms/{roomId}
             "room_id": 1,
             "room_name": "French Chic Loft",
             "address": "Asheville, NC, United States",
-            "thumbnail_image": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
+            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
             "image_lists": [
             "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
             "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
@@ -176,15 +176,15 @@ GET {url}/cities/{cityId}/rooms/{roomId}
             ]
             "is_super_host": true,
             "host_name": "Evelyne"
-            "host_thumbnail_image": "https://a0.muscache.com/im/users/165529/profile_pic/1313449545/original.jpg?aki_policy=profile_small"
+            "host_thumbnail": "https://a0.muscache.com/im/users/165529/profile_pic/1313449545/original.jpg?aki_policy=profile_small"
             "room_type": "Private room",
             "beds": 2,
-            "price": ,
-            "sale_price": ,
+            "original_price": 61530,
+            "sale_price": 55370,
             "scores": 4.33,
             "reviews": 138,
-            "amenities": "{Internet,Wifi,"Air conditioning",Kitchen,"Free parking on premises",Breakfast,"Pets live on this property",Cat(s),"Indoor fireplace",Heating,Washer,Dryer,"Smoke detector","Carbon monoxide detector","First aid kit","Fire extinguisher",Essentials,Shampoo,Hangers,"Hair dryer",Iron,"translation missing: en.hosting_amenity_49","translation missing: en.hosting_amenity_50","Hot water","Bed linens","Extra pillows and blankets","Patio or balcony","Garden or backyard","Host greets you"}",
-            "cleaning_fee": ,
+            "amenities": "Internet,Wifi,"Air conditioning",Kitchen,"Free parking on premises",Breakfast,"Pets live on this property",Cat(s),"Indoor fireplace",Heating,Washer,Dryer,"Smoke detector","Carbon monoxide detector","First aid kit","Fire extinguisher",Essentials,Shampoo,Hangers,"Hair dryer",Iron,"translation missing: en.hosting_amenity_49","translation missing: en.hosting_amenity_50","Hot water","Bed linens","Extra pillows and blankets","Patio or balcony","Garden or backyard","Host greets you"",
+            "cleaning_fee": 18460,
             "maximum_guests": 5,
             "favorite": false
         }
@@ -221,18 +221,17 @@ GET {url}/cities/{cityId}/rooms/{roomId}/reservation
             "room_id": 1,
             "room_name": "French Chic Loft",
             "room_type": "Private room",
-            "price": ,
-            "sale_price": ,
+            "original_price": 61530,
+            "sale_price": 55370,
             "scores": 4.33,
             "reviews": 138,
             "check_in": "2020-03-29",
             "check_out": "2020-03-31",
             "guests": 1,
-//            "nights": 2,
-            "cleaning_fee": ,
-            "service_fee": ,
-            "ocupation_taxes_and_fees": ,
-            "total_fee": 
+            "nights": 2,
+            "cleaning_fee": 18460,
+            "tax": 3080,
+            "total_fee": 132280
         }
 }
 ```
