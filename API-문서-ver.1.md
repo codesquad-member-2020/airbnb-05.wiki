@@ -23,7 +23,7 @@
 |--|--|
 |offset|시작하는 레코드 몇 번째인지
 |limit|몇 개의 레코드인지
-* path variable 제외 모든 변수 명은 단어 구분 시 '_' 추가
+* path variable, request parameter 제외 response 변수 명은 단어 구분 시 '_' 추가
 * 변수명 오류 있으면 알려주세요!
 
 ## api 설명
@@ -31,9 +31,9 @@
 |number|method|url|설명|참고
 |--|--|--|--|--|
 |1|GET|/cities|도시 리스트 조회
-|2|GET|/cities/{cityId}/rooms?offset=100&limit=25|해당 도시 스크롤 마다 요청|ex.100번째 레코드부터 125번째 레코드까지
-|3|GET|/cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
-|4|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854|숙소 필터링|필터 조건: 날짜, 인원, 가격 /  request parameter는 선택적으로 요청
+|2|GET|/cities/{cityId}?limit=10&offset=0|해당 도시 스크롤 간략 정보 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
+|3|GET|/cities/{cityId}/prices?checkIn=2020-05-09&checkOut=2020-05-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
+|4|GET|/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000|숙소 필터링 후 간략 정보 제공|필터 조건: 날짜, 인원, 가격 /  request parameter는 선택적으로 요청
 |5|PATCH|/cities/{cityId}/rooms/{roomId}|즐겨찾기 등록/해제 요청|로그인 정보 필요
 |6|GET|/wishlists|즐겨찾기 목록|로그인 정보 필요
 |7|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
