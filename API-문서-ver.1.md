@@ -34,8 +34,9 @@
 |2|GET|/cities/{cityId}?limit=10&offset=0|해당 도시 스크롤 간략 정보 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
 |3|GET|/cities/{cityId}/prices?checkIn=2020-05-09&checkOut=2020-05-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
 |4|GET|/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000|숙소 필터링 후 간략 정보 제공|필터 조건: 날짜, 인원, 가격 /  request parameter는 선택적으로 요청
-|5|PATCH|/cities/{cityId}/rooms/{roomId}|즐겨찾기 등록/해제 요청|로그인 정보 필요
-|6|GET|/wishlists|즐겨찾기 목록|로그인 정보 필요
+|5-1|POST|/bookmarks/cities/{cityId}/rooms/{roomId}|즐겨찾기 등록 요청|로그인 정보 필요
+|5-2|DELETE|/bookmarks/cities/{cityId}/rooms/{roomId}|즐겨찾기 해제 요청|로그인 정보 필요
+|6|GET|/bookmarks|즐겨찾기 목록|로그인 정보 필요
 |7|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
 |8|POST|/cities/{cityId}/rooms/{roomId}/reservation|예약하기, request body에 날짜와 인원 정보 담아서 요청 (날짜, 인원 필수)
 |9|GET|/cities/{cityId}/rooms/{roomId}/reservation| 예약 조회하기
@@ -88,7 +89,7 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
 
 2. GET {url}/cities/{cityId}/rooms?offset=1&limit=10
 3. GET {url}/cities/{cityId}?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854
-5. GET {url}/wishlists
+5. GET {url}/bookmarks
 
 ```json
 {
@@ -144,16 +145,13 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
 ```
 ---
 
-### 5. 즐겨찾기 등록 / 해제
-PATCH {url}/wish/cities/{cityId}/rooms/{roomId}
+### 5-1, 5-2. 즐겨찾기 등록 / 해제
+* 요청 시 guestId를 request parameter로 보내야 함
+POST {url}/bookmarks/cities/{cityId}/rooms/{roomId}
+DELETE {url}/bookmarks/cities/{cityId}/rooms/{roomId}
 ```json
 {
     "status_code": 200,
-    "data": 
-    {
-        "room_id": 1,
-        "favorite": true
-    }
 }
 ```
 ---
