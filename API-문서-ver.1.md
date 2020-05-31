@@ -90,12 +90,40 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
 {
     "status_code": 200,
     "data": {
-        "average_price": 
-        
+        "average": 132976.97,
+        "sale_prices": [
+            40910,
+            40910,
+            41840,
+            46140,
+            46760,
+            47190,
+            47990,
+            49840,
+            50200,
+...
+            626510,
+            729070,
+            1753460
+        ],
+        "count_list": [
+            0,
+            0,
+            25,
+            47,
+            41,
+            31,
+            14,
+...
+            0,
+            1
+        ]
     }
 }
 ```
-
+* average: 평균가
+* sale_price: 해당 가격 전체 리스트 오름차순
+* count_list: 50개 구간 별 가격에 해당하는 숙소의 개수
 
 ---
 
