@@ -5,15 +5,15 @@
 - [x] (2) 해당 도시 스크롤 간략 정보 10개 제공
 - [x] (3) 가격 필터링 탭, 평균값
 - [x] (4) 숙소 필터링 후 간략 정보 제공, 필터 조건: 날짜, 인원, 가격
-- [x] (5-1) 즐겨찾기 등록 요청
-- [x] (5-2) 즐겨찾기 해제 요청
-- [x] (6) 즐겨찾기 목록
-- [x] (7) 방 상세 정보 페이지
-- [x] (8) 예약하기
-- [x] (9) 예약 조회하기
+- [x] (5) 즐겨찾기 등록 요청
+- [x] (6) 즐겨찾기 해제 요청
+- [x] (7) 즐겨찾기 목록
+- [x] (8) 방 상세 정보 페이지
+- [x] (9) 예약하기
 - [x] (10) 예약 취소하기
-- [ ] (11) 구글 map api
-- [ ] (12) 지도 확대, 축소 시 
+- [x] (11) 예약 조회하기
+- [ ] (12) 구글 map api
+- [ ] (13) 지도 확대, 축소 시 
 
 ## API 요청 주소
 * {url} = 52.6.242.151:8080
@@ -79,15 +79,15 @@
 |2|GET|/cities/{cityId}?limit=10&offset=0|해당 도시 스크롤 간략 정보 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
 |3|GET|/cities/{cityId}/prices?checkIn=2020-05-09&checkOut=2020-05-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
 |4|GET|/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000|숙소 필터링 후 간략 정보 제공|필터 조건: 날짜, 인원, 가격 /  request parameter는 선택적으로 요청
-|5-1|POST|/bookmarks/cities/{cityId}/rooms/{roomId}|즐겨찾기 등록 요청|로그인 정보 필요
-|5-2|DELETE|/bookmarks/cities/{cityId}/rooms/{roomId}|즐겨찾기 해제 요청|로그인 정보 필요
-|6|GET|/bookmarks|즐겨찾기 목록|로그인 정보 필요
-|7|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
-|8|POST|/cities/{cityId}/rooms/{roomId}/reservation|예약하기, request body에 날짜와 인원 정보 담아서 요청 (날짜, 인원 필수)
-|9|GET|/cities/{cityId}/rooms/{roomId}/reservation| 예약 조회하기
-|10|DELETE|/cities/{cityId}/rooms/{roomId}/reservation |예약 취소하기
-|11|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854/map | 구글 map api (실제 airbnb서비스: 날짜가 필터링 되어있을 경우 search_by_map=true라는 request parameter 받음)
-|12|GET| |지도 확대, 축소 시 
+|5|POST|/bookmarks/{roomId}|즐겨찾기 등록 요청
+|6|DELETE|/bookmarks/{roomId}|즐겨찾기 해제 요청
+|7|GET|/bookmarks|즐겨찾기 목록
+|8|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
+|9|POST|/reservation/rooms/{roomId}|예약하기, request body에 날짜와 인원 정보 담아서 요청 (날짜, 인원 필수)
+|10|DELETE|/reservation?reservationId=22 |예약 취소하기
+|11|GET|/reservation| 예약 조회하기
+|12|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854/map | 구글 map api (실제 airbnb서비스: 날짜가 필터링 되어있을 경우 search_by_map=true라는 request parameter 받음)
+|13|GET| |지도 확대, 축소 시 
 
 ---
 ## Json 형태
@@ -111,7 +111,7 @@ GET {url}/cities
 ```
 ---
 ### 3. 가격 필터링 탭 화면
-GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=1 
+GET {url}/cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=1 
 * 가격 필터링 탭 평균값
 * 날짜, 인원 수 선택적으로 요청
 ```json
@@ -155,14 +155,14 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
 
 ---
 
-### 2. 선택 도시 메인 화면, 4. 조건 필터링, 6. 즐겨찾기 목록
-* 2번, 4번, 6번 api 요청에 같은 형식의 response가 갈 것으로 예상
-* 6번 api의 경우 favorite 항목이 무조건 true
+### 2. 선택 도시 스크롤 간략 정보 10개, 4. 조건 필터링, 7. 즐겨찾기 목록
+* 2번, 4번, 7번 api 요청에 같은 형식의 response가 갈 것
+* 7번 api의 경우 favorite 항목이 무조건 true
 * 로그인 한 유저의 정보가 필요(즐겨찾기 표시 여부)
 
 2. GET {url}/cities/{cityId}/rooms?offset=1&limit=10
-3. GET {url}/cities/{cityId}?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854
-5. GET {url}/bookmarks
+4. GET {url}/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000
+7. GET {url}/bookmarks
 
 ```json
 {
@@ -218,17 +218,17 @@ GET {url}cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=
 ```
 ---
 
-### 5-1, 5-2. 즐겨찾기 등록 / 해제
+### 5, 6. 즐겨찾기 등록 / 해제
 * 요청 시 guestId를 request parameter로 보내야 함
-POST {url}/bookmarks/cities/{cityId}/rooms/{roomId}
-DELETE {url}/bookmarks/cities/{cityId}/rooms/{roomId}
+POST {url}/bookmarks/{roomId}
+DELETE {url}/reservation?reservationId=22
 ```json
 {
     "status_code": 200,
 }
 ```
 ---
-### 7. 방 상세 정보 페이지
+### 8. 방 상세 정보 페이지
 GET {url}/cities/{cityId}/rooms/{roomId}
 ```json
 {
@@ -264,8 +264,8 @@ GET {url}/cities/{cityId}/rooms/{roomId}
 ```
 
 ---
-### 8. 예약하기
-POST {url}/cities/{cityId}/rooms/{roomId}/reservation
+### 9. 예약하기
+POST {url}/reservation/rooms/{roomId}
 * Request Body에 날짜(체크인, 체크아웃), 인원 수 정보를 필수로 요청을 보냄 
 
 ```json
@@ -280,9 +280,23 @@ POST {url}/cities/{cityId}/rooms/{roomId}/reservation
 }
 ```
 ---
+### 10. 예약 취소하기
+DELETE 
+{url}/reservation?reservationId=1
 
-### 9. 예약 조회
-GET {url}/cities/{cityId}/rooms/{roomId}/reservation
+```json
+{
+    "status_code": 200,
+    "data":
+        {
+            "room_id": 1,
+            "reservation_status": false            
+        }
+}
+```
+---
+### 11. 예약 조회하기
+GET {url}/reservation
 
 ```json
 {
@@ -307,21 +321,7 @@ GET {url}/cities/{cityId}/rooms/{roomId}/reservation
 }
 ```
 ---
-### 10. 예약 취소
-DELETE 
-{url}/cities/{cityId}/rooms/{roomId}/reservation
 
-```json
-{
-    "status_code": 200,
-    "data":
-        {
-            "room_id": 1,
-            "reservation_status": false            
-        }
-}
-```
----
 
 ### 11. 지도 최초 화면
 
