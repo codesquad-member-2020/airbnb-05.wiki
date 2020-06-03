@@ -1,7 +1,9 @@
 # API 문서 - airbnb 5조
 
-# 토큰이 없습니다...요청 보낼 때 guestId=1 이런식으로...!
+## 아직 토큰이 없습니다...요청 보낼 때 guestId=1 이런식으로...!
 ex) `52.6.242.151:8080/cities/1/rooms?guests=1&minPrice=20000&maxPrice=500000&checkIn=2020-06-11&checkOut=2020-06-13&guestId=1`
+* 구현 후에는 request header에 jwt 토큰이 들어갈 예정입니다
+
 ## API 구현 상황
 - [x] (1) 도시 리스트 조회
 - [x] (2) 해당 도시 스크롤 간략 정보 10개 제공
@@ -18,7 +20,7 @@ ex) `52.6.242.151:8080/cities/1/rooms?guests=1&minPrice=20000&maxPrice=500000&ch
 - [ ] (13) 지도 확대, 축소 시 
 
 ## API 요청 주소
-* {url} = 52.6.242.151:8080
+* {url} : 52.6.242.151:8080
 
 ## 시나리오
 * Github Login - OAuth
@@ -79,14 +81,14 @@ ex) `52.6.242.151:8080/cities/1/rooms?guests=1&minPrice=20000&maxPrice=500000&ch
 |number|method|url|설명|참고
 |--|--|--|--|--|
 |1|GET|/cities|도시 리스트 조회
-|2|GET|/cities/{cityId}?limit=10&offset=0|해당 도시 스크롤 간략 정보 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
+|2|GET|/cities/{cityId}/rooms?limit=10&offset=0|해당 도시 스크롤 간략 정보 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
 |3|GET|/cities/{cityId}/prices?checkIn=2020-05-09&checkOut=2020-05-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
 |4|GET|/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000|숙소 필터링 후 간략 정보 제공|필터 조건: 날짜, 인원, 가격 /  request parameter는 선택적으로 요청
 |5|POST|/bookmarks/{roomId}|즐겨찾기 등록 요청
 |6|DELETE|/bookmarks/{roomId}|즐겨찾기 해제 요청
 |7|GET|/bookmarks|즐겨찾기 목록
 |8|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
-|9|POST|/reservation/{roomId}?checkIn=2020-09-15&checkOut=2020-11-13&guests=11|예약하기 |날짜와 인원 정보 담아서 요청(필수)
+|9|POST|/reservation|예약하기 |날짜와 인원 정보 담아서 요청(필수)
 |10|DELETE|/reservation?reservationId=22 |예약 취소하기
 |11|GET|/reservation| 예약 조회하기
 |12|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854/map | 구글 map api (실제 airbnb서비스: 날짜가 필터링 되어있을 경우 search_by_map=true라는 request parameter 받음)
@@ -221,16 +223,25 @@ GET {url}/cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests
 ```
 ---
 
-### 5, 6. 즐겨찾기 등록 / 해제
-* 요청 시 guestId를 request parameter로 보내야 함
+### 5. 즐겨찾기 등록
 POST {url}/bookmarks/{roomId}
-DELETE {url}/reservation?reservationId=22
 ```json
 {
     "status_code": 200,
 }
 ```
 ---
+
+
+### 6. 즐겨찾기 해제
+DELETE {url}/bookmarks?reservationId=22
+```json
+{
+    "status_code": 200,
+}
+```
+---
+
 ### 8. 방 상세 정보 페이지
 GET {url}/cities/{cityId}/rooms/{roomId}
 ```json
@@ -268,9 +279,21 @@ GET {url}/cities/{cityId}/rooms/{roomId}
 
 ---
 ### 9. 예약하기
-POST {url}/reservation/{roomId}?checkIn=2020-09-15&checkOut=2020-11-13&guests=11
+POST {url}/reservation
 * Request Body에 날짜(체크인, 체크아웃), 인원 수 정보를 필수로 요청을 보냄 
 
+**Request Body**
+```json
+{
+    "roomId" : 1,
+    "checkIn" : 2020-06-11,
+    "checkOut": 2020-06-13,
+    "guests": 3
+}
+
+```
+---
+**Response**
 ```json
 {
     "status_code": 200,
