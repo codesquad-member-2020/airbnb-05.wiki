@@ -72,7 +72,7 @@
 * 변수명 오류 있으면 알려주세요!
 
 ## api 설명
-
+* 모든 Request Header에 발급한 토큰 넣어서 요청
 |number|method|url|설명|참고
 |--|--|--|--|--|
 |1|GET|/cities|도시 리스트 조회
@@ -83,7 +83,7 @@
 |6|DELETE|/bookmarks/{roomId}|즐겨찾기 해제 요청
 |7|GET|/bookmarks|즐겨찾기 목록
 |8|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
-|9|POST|/reservation/rooms/{roomId}|예약하기, request body에 날짜와 인원 정보 담아서 요청 (날짜, 인원 필수)
+|9|POST|/reservation/{roomId}?checkIn=2020-09-15&checkOut=2020-11-13&guests=11|예약하기 |날짜와 인원 정보 담아서 요청(필수)
 |10|DELETE|/reservation?reservationId=22 |예약 취소하기
 |11|GET|/reservation| 예약 조회하기
 |12|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854/map | 구글 map api (실제 airbnb서비스: 날짜가 필터링 되어있을 경우 search_by_map=true라는 request parameter 받음)
@@ -265,7 +265,7 @@ GET {url}/cities/{cityId}/rooms/{roomId}
 
 ---
 ### 9. 예약하기
-POST {url}/reservation/rooms/{roomId}
+POST {url}/reservation/{roomId}?checkIn=2020-09-15&checkOut=2020-11-13&guests=11
 * Request Body에 날짜(체크인, 체크아웃), 인원 수 정보를 필수로 요청을 보냄 
 
 ```json
@@ -275,8 +275,7 @@ POST {url}/reservation/rooms/{roomId}
 ```
 ---
 ### 10. 예약 취소하기
-DELETE 
-{url}/reservation?reservationId=1
+DELETE {url}/reservation?reservationId=1
 
 ```json
 {
