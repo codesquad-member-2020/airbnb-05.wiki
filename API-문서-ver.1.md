@@ -271,12 +271,6 @@ POST {url}/reservation/rooms/{roomId}
 ```json
 {
     "status_code": 200,
-    "data":
-        {
-            "room_id": 1,
-            "reservation_status": true            
-        }
-
 }
 ```
 ---
@@ -287,11 +281,6 @@ DELETE
 ```json
 {
     "status_code": 200,
-    "data":
-        {
-            "room_id": 1,
-            "reservation_status": false            
-        }
 }
 ```
 ---
