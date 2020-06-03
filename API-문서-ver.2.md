@@ -81,7 +81,7 @@ ex) `52.6.242.151:8080/cities/1/rooms?guests=1&minPrice=20000&maxPrice=500000&ch
 |number|method|url|설명|참고
 |--|--|--|--|--|
 |1|GET|/cities|도시 리스트 조회
-|2|GET|/cities/{cityId}/rooms?limit=10&offset=0|해당 도시 스크롤 간략 정보 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
+|2|GET|/cities/{cityId}?limit=10&offset=0|해당 도시 스크롤 간략 정보 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소 **여기는 path variable에 rooms가 없습니다!!!** 
 |3|GET|/cities/{cityId}/prices?checkIn=2020-05-09&checkOut=2020-05-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
 |4|GET|/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000|숙소 필터링 후 간략 정보 제공|필터 조건: 날짜, 인원, 가격 /  request parameter는 선택적으로 요청
 |5|POST|/bookmarks/{roomId}|즐겨찾기 등록 요청
@@ -165,7 +165,7 @@ GET {url}/cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests
 * 7번 api의 경우 favorite 항목이 무조건 true
 * 로그인 한 유저의 정보가 필요(즐겨찾기 표시 여부)
 
-2. GET {url}/cities/{cityId}/rooms?offset=1&limit=10
+2. GET {url}/cities/{cityId}?offset=1&limit=10 **여기는 path variable에 rooms가 없습니다!!!** 
 4. GET {url}/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000
 7. GET {url}/bookmarks
 
