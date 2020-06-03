@@ -1,5 +1,7 @@
 # API 문서 - airbnb 5조
 
+# 토큰이 없습니다...요청 보낼 때 guestId=1 이런식으로...!
+ex) `52.6.242.151:8080/cities/1/rooms?guests=1&minPrice=20000&maxPrice=500000&checkIn=2020-06-11&checkOut=2020-06-13&guestId=1`
 ## API 구현 상황
 - [x] (1) 도시 리스트 조회
 - [x] (2) 해당 도시 스크롤 간략 정보 10개 제공
@@ -73,6 +75,7 @@
 
 ## api 설명
 * 모든 Request Header에 발급한 토큰 넣어서 요청
+
 |number|method|url|설명|참고
 |--|--|--|--|--|
 |1|GET|/cities|도시 리스트 조회
