@@ -74,7 +74,7 @@
 |number|method|url|설명|참고
 |--|--|--|--|--|
 |1|GET|/cities|도시 리스트 조회
-|2|GET|/cities/{cityId}/rooms?limit=10&offset=0?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000|숙소 필터링 후 간략 정보 제공, default 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
+|2|GET|/cities/{cityId}/rooms?limit=10&offset=0&checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000|숙소 필터링 후 간략 정보 제공, default 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
 |3|GET|/cities/{cityId}/prices?checkIn=2020-05-09&checkOut=2020-05-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
 |4|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
 |5|POST|/bookmarks/{roomId}|즐겨찾기 등록 요청
