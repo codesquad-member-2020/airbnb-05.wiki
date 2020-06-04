@@ -83,8 +83,6 @@
 |8|POST|/reservation|예약하기 |날짜와 인원 정보 담아서 요청(필수)
 |9|DELETE|/reservation?reservationId=22 |예약 취소하기
 |11|GET|/reservation| 예약 조회하기
-|12|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854/map | 구글 map api (실제 airbnb서비스: 날짜가 필터링 되어있을 경우 search_by_map=true라는 request parameter 받음)
-|13|GET| |지도 확대, 축소 시 
 
 ---
 ## Json 형태
