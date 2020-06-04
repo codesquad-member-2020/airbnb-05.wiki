@@ -7,8 +7,7 @@
 * airbnbfive://oauth?token=
 
 ## API 구현 상황
-- [ ] (12) 구글 map api
-- [ ] (13) 지도 확대, 축소 시 
+* 지도 api의 경우 숙소의 위도, 경도 정보를 메인 화면에 제공하는 것으로 대체합니다.
 
 ## API 요청 주소
 * {url} : 52.6.242.151:8080
@@ -74,12 +73,12 @@
 |1|GET|/cities|도시 리스트 조회
 |2|GET|/cities/{cityId}/rooms?limit=10&offset=0?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000|숙소 필터링 후 간략 정보 제공, default 10개 제공|숙소 정보 10개씩 0번부터 (0, 10, 20, ... ) 도시 별 약 300개 숙소
 |3|GET|/cities/{cityId}/prices?checkIn=2020-05-09&checkOut=2020-05-18&guests=1 |가격 필터링 탭 평균값|날짜, 인원 수 선택적으로 요청 
+|4|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
 |5|POST|/bookmarks/{roomId}|즐겨찾기 등록 요청
 |6|DELETE|/bookmarks/{roomId}|즐겨찾기 해제 요청
 |7|GET|/bookmarks|즐겨찾기 목록
-|8|GET|/cities/{cityId}/rooms/{roomId}|방 상세 정보 페이지
-|9|POST|/reservation|예약하기 |날짜와 인원 정보 담아서 요청(필수)
-|10|DELETE|/reservation?reservationId=22 |예약 취소하기
+|8|POST|/reservation|예약하기 |날짜와 인원 정보 담아서 요청(필수)
+|9|DELETE|/reservation?reservationId=22 |예약 취소하기
 |11|GET|/reservation| 예약 조회하기
 |12|GET|/cities/{cityId}/rooms?check_in=2020-06-16&check_out=2020-06-18&guests=1&price_min=149468&price_max=214854/map | 구글 map api (실제 airbnb서비스: 날짜가 필터링 되어있을 경우 search_by_map=true라는 request parameter 받음)
 |13|GET| |지도 확대, 축소 시 
@@ -114,10 +113,85 @@ GET {url}/cities
 }
 ```
 ---
+
+### 2. 조건 필터링, 7. 즐겨찾기 목록
+* 같은 형식의 response가 갈 것
+* 7. 즐겨찾기 목록의 경우 favorite 항목이 무조건 true
+
+. GET {url}/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000
+. GET {url}/bookmarks
+
+```json
+{
+    "status_code": 200,
+    "data": [
+        {
+            "room_id": 2,
+            "room_name": "French Chic Loft",
+            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
+            "is_super_host": true,
+            "room_type": "Entire home/apt",
+            "beds": 6,
+            "scores": 4.8,
+            "reviews": 108,
+            "favorite": true,
+            "image_lists": [
+                "https://a0.muscache.com/im/pictures/2ee5c482-c48f-4108-9c18-e17c1951b1a0.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/5e771b01-3412-4873-99df-e74f89c3126e.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/84577734/93ca63b3_original.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/f5d54435-d02a-40be-b3e5-7decc398b5d8.jpg?aki_policy=large"
+            ],
+            "latitude": 5.5978,
+            "longitude": -82.5554
+        },
+        {
+            "room_id": 18,
+            "room_name": "Private Asheville Cabin Apartment",
+            "room_thumbnail": "https://a0.muscache.com/im/pictures/10501426/e1dc2455_original.jpg?aki_policy=large",
+            "is_super_host": false,
+            "room_type": "Entire home/apt",
+            "beds": 2,
+            "scores": 4.95,
+            "reviews": 30,
+            "favorite": true,
+            "image_lists": [
+                "https://a0.muscache.com/im/pictures/4322757/37fe7f19_original.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/17b3140b-ed1b-4273-825a-65eef65d8d56.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/78b3e1eb-d3a4-4e5f-b17a-fc1403f20441.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/12308008/a02886b7_original.jpg?aki_policy=large"
+            ],
+            "latitude": 35.6284,
+            "longitude": -82.4799
+        },
+        {
+            "room_id": 22,
+            "room_name": "City Vibe Loft",
+            "room_thumbnail": "https://a0.muscache.com/im/pictures/457f21d9-6ae2-4924-8071-e8229948aca7.jpg?aki_policy=large",
+            "is_super_host": true,
+            "room_type": "Entire home/apt",
+            "beds": 4,
+            "scores": 4.85,
+            "reviews": 85,
+            "favorite": false,
+            "image_lists": [
+                "https://a0.muscache.com/im/pictures/6508250/9123726c_original.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/852ccc25-0e51-4522-af71-d7d11f3b3880.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/692b8862-c2b6-4692-bbaf-6e22b5b1a02f.jpg?aki_policy=large",
+                "https://a0.muscache.com/im/pictures/81795975-09f1-4607-ad74-bc9c08c28bc0.jpg?aki_policy=large"
+            ],
+            "latitude": 35.5979,
+            "longitude": -82.5534
+        }
+    ]
+}
+```
+
+---
 ### 3. 가격 필터링 탭 화면
 GET {url}/cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests=1 
-* 가격 필터링 탭 평균값
+* 가격 필터링 탭 평균값, 해당 범위 숙소 전체 가격 배열(오름차순), 50개 구간 개수 배열
 * 날짜, 인원 수 선택적으로 요청
+* 필터 조건 없을 때는 default 값으로 필터(전체 날짜 선택, 인원 1명)
 ```json
 {
     "status_code": 200,
@@ -159,71 +233,13 @@ GET {url}/cities/{cityId}/prices?check_in=2020-06-16&check_out=2020-06-18&guests
 
 ---
 
-### 2. 선택 도시 스크롤 간략 정보 10개, 4. 조건 필터링, 7. 즐겨찾기 목록
-* 2번, 4번, 7번 api 요청에 같은 형식의 response가 갈 것
-* 7번 api의 경우 favorite 항목이 무조건 true
-* 로그인 한 유저의 정보가 필요(즐겨찾기 표시 여부)
 
-2. GET {url}/cities/{cityId}?offset=1&limit=10 **여기는 path variable에 rooms가 없습니다!!!** 
-4. GET {url}/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000
-7. GET {url}/bookmarks
-
-```json
-{
-	"status_code": 200,
-	"data": [
-        {
-            "room_id": 1,
-            "room_name": "French Chic Loft",
-            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
-            "is_super_host": true,
-            "room_type": "Private room",
-            "beds": 2,
-            "scores": 4.33,
-            "reviews": 138,
-            "favorite": false
-        },
-        {
-            "room_id": 2,
-            "room_name": "Charming Victorian home - twin beds + breakfast",
-            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
-            "is_super_host": true,
-            "room_type": "Private room",
-            "beds": 2,
-            "scores": 4.33,
-            "reviews": 138,
-            "favorite": false
-        },
-        {
-            "room_id": 3,
-            "room_name": "French Chic Loft",
-            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
-            "is_super_host": true,
-            "room_type": "Private room",
-            "beds": 2,
-            "scores": 4.33,
-            "reviews": 138,
-            "favorite": false
-        },
-        ...생략
-        {
-            "room_id": 10,
-            "room_name": "Charming Victorian home - twin beds + breakfast",
-            "room_thumbnail": "https://a0.muscache.com/im/pictures/29807425/62a6b073_original.jpg?aki_policy=large",
-            "is_super_host": true,
-            "room_type": "Private room",
-            "beds": 2,
-            "scores": 4.33,
-            "reviews": 138,
-            "favorite": false
-        }
-    ]
-}
-```
----
 
 ### 5. 즐겨찾기 등록
 POST {url}/bookmarks/{roomId}
+
+**성공 시 Response**
+
 ```json
 {
     "status_code": 200,
@@ -234,6 +250,11 @@ POST {url}/bookmarks/{roomId}
 
 ### 6. 즐겨찾기 해제
 DELETE {url}/bookmarks?reservationId=22
+* reservationId는 예약 조회할 때 제공
+* 예약 취소를 예약 조회한 후에 누를 수 있어서 조회 예약한 숙소 기준으로 reservation id를 부여함 
+
+**성공 시 Response**
+
 ```json
 {
     "status_code": 200,
@@ -241,7 +262,7 @@ DELETE {url}/bookmarks?reservationId=22
 ```
 ---
 
-### 8. 방 상세 정보 페이지
+### 4. 방 상세 정보 페이지
 GET {url}/cities/{cityId}/rooms/{roomId}
 ```json
 {
@@ -277,7 +298,7 @@ GET {url}/cities/{cityId}/rooms/{roomId}
 ```
 
 ---
-### 9. 예약하기
+### 8. 예약하기
 POST {url}/reservation
 * Request Body에 날짜(체크인, 체크아웃), 인원 수 정보를 필수로 요청을 보냄 
 
@@ -301,6 +322,8 @@ POST {url}/reservation
 ---
 ### 10. 예약 취소하기
 DELETE {url}/reservation?reservationId=1
+
+**Response**
 
 ```json
 {
@@ -333,11 +356,3 @@ GET {url}/reservation
         }
 }
 ```
----
-
-
-### 11. 지도 최초 화면
-
----
-
-### 12. 지도 확대 축소 화면
