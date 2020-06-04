@@ -1,21 +1,12 @@
 # API 문서 - airbnb 5조
 
-## 로그인 버튼에 연결할 url: https://github.com/login/oauth/authorize?client_id={슬랙으로 전달}&scope=user%20public_repo
+## 로그인 버튼에 연결할 url: 
+`https://github.com/login/oauth/authorize?client_id={슬랙으로 전달}&scope=user%20public_repo`
 * client Id는 따로 전달합니다.
-## github OAuth 로그인 후 jwt 토큰이 발급될 scheme: airbnbfive://oauth?token=
+## github OAuth 로그인 후 jwt 토큰이 발급될 scheme
+* airbnbfive://oauth?token=
 
 ## API 구현 상황
-- [x] (1) 도시 리스트 조회
-- [x] (2) 해당 도시 스크롤 간략 정보 10개 제공
-- [x] (3) 가격 필터링 탭, 평균값
-- [x] (4) 숙소 필터링 후 간략 정보 제공, 필터 조건: 날짜, 인원, 가격
-- [x] (5) 즐겨찾기 등록 요청
-- [x] (6) 즐겨찾기 해제 요청
-- [x] (7) 즐겨찾기 목록
-- [x] (8) 방 상세 정보 페이지
-- [x] (9) 예약하기
-- [x] (10) 예약 취소하기
-- [x] (11) 예약 조회하기
 - [ ] (12) 구글 map api
 - [ ] (13) 지도 확대, 축소 시 
 
