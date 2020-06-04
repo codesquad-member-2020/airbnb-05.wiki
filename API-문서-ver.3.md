@@ -1,10 +1,13 @@
 # API 문서 - airbnb 5조
 
-## 로그인 버튼에 연결할 url: 
-`https://github.com/login/oauth/authorize?client_id={슬랙으로 전달}&scope=user%20public_repo`
-* client Id는 따로 전달합니다.
+## 메인 화면 접속 후 github으로 로그인하기 버튼
+* 로그인 버튼에 연결할 url: https://github.com/login/oauth/authorize?client_id={슬랙으로 전달}&scope=user%20public_repo
+* client id는 슬랙으로 따로 전달합니다.
+
 ## github OAuth 로그인 후 jwt 토큰이 발급될 scheme
 * airbnbfive://oauth?token=
+* token 뒤에 나오는 값이 로그인한 해당 유저의 jwt 토큰입니다.
+* 모든 요청 시 jwt 토큰을 헤더에 담아서 보내주세요.
 
 ## API 구현 상황
 * 지도 api의 경우 숙소의 위도, 경도 정보를 메인 화면에 제공하는 것으로 대체합니다.
@@ -85,13 +88,6 @@
 
 ---
 ## Json 형태
-### 메인 화면 접속 후 github으로 로그인하기 버튼
-* 로그인 버튼에 연결할 url: https://github.com/login/oauth/authorize?client_id={슬랙으로 전달}&scope=user%20public_repo
-* client id는 슬랙으로 따로 전달합니다.
-
-## github OAuth 로그인 후 jwt 토큰이 발급될 scheme: airbnbfive://oauth?token=
-* token 뒤에 나오는 값이 로그인한 해당 유저의 jwt 토큰입니다.
-* 모든 요청 시 jwt 토큰을 헤더에 담아서 보내주세요.
 
 ### 1. 도시 리스트
 GET {url}/cities
