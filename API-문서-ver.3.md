@@ -81,7 +81,7 @@
 |6|DELETE|/bookmarks/{roomId}|즐겨찾기 해제 요청
 |7|GET|/bookmarks|즐겨찾기 목록
 |8|POST|/reservation|예약하기 |날짜와 인원 정보 담아서 요청(필수)
-|9|DELETE|/reservation?reservationId=22 |예약 취소하기
+|9|DELETE|/reservation/{reservationId} |예약 취소하기 | path variable
 |11|GET|/reservation| 예약 조회하기
 
 ---
@@ -314,7 +314,7 @@ POST {url}/reservation
 ```
 ---
 ### 10. 예약 취소하기
-DELETE {url}/reservation?reservationId=1
+DELETE {url}/reservation/{reservationId}
 
 **Response**
 
