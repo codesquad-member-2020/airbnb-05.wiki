@@ -299,10 +299,9 @@ POST {url}/reservation
 **Request Body**
 ```json
 {
-    "roomId" : 1,
-    "checkIn" : 2020-06-11,
-    "checkOut": 2020-06-13,
-    "guests": 3
+	"checkIn": "2020-05-06",
+	"checkOut": "2020-05-11",
+	"guests": 3
 }
 
 ```
