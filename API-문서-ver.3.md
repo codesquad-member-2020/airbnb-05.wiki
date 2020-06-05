@@ -243,9 +243,7 @@ POST {url}/bookmarks/{roomId}
 
 
 ### 6. 즐겨찾기 해제
-DELETE {url}/bookmarks?reservationId=22
-* reservationId는 예약 조회할 때 제공
-* 예약 취소를 예약 조회한 후에 누를 수 있어서 조회 예약한 숙소 기준으로 reservation id를 부여함 
+DELETE {url}/bookmarks/{roomId}
 
 **성공 시 Response**
 
