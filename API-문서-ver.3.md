@@ -112,8 +112,9 @@ GET {url}/cities
 * 같은 형식의 response가 갈 것
 * 7. 즐겨찾기 목록의 경우 favorite 항목이 무조건 true
 
-`GET {url}/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000`
-`GET {url}/bookmarks`
+GET {url}/cities/{cityId}/rooms?checkIn=2020-05-09&checkOut=2020-05-18&guests=1&minPrice=10000&maxPrice=100000
+
+GET {url}/bookmarks
 
 ```json
 {
